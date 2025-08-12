@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🧠 Clasificador de Afirmaciones Metafísicas</title>
+  <style>
+    body {
+      background-color: #1e1e2f;
+      color: white;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      padding: 40px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    #phrase {
+      font-size: 24px;
+      margin: 40px auto;
+      width: 80%;
+      min-height: 80px;
+    }
+
+    #buttons {
+      margin: 30px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .sense {
+      background-color: #7CFC00;
+    }
+
+    .nonsense {
+      background-color: #FF6347;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #feedback {
+      margin-top: 20px;
+      font-style: italic;
+      min-height: 40px;
+    }
+
+    #score {
+      font-size: 22px;
+      margin-top: 30px;
+    }
+
+    #restart {
+      display: none;
+      margin-top: 30px;
+      padding: 12px 25px;
+      font-size: 18px;
+      background-color: #8888ff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Clasificador de Afirmaciones Metafísicas</h1>
+  <p>¿Tiene sentido esta afirmación?</p>
+
+  <div id="phrase">Cargando...</div>
+
+  <div id="buttons">
+    <button id="btn-sense" class="sense">Con sentido</button>
+    <button id="btn-nonsense" class="nonsense">Sin sentido</button>
+  </div>
+
+  <div id="feedback"></div>
+  <div id="score">Puntaje: 0</div>
+  <button id="restart">🔁 Reiniciar juego</button>
+
+  <script>
+    const phrases = [
+      { text: "El hombre es un animal metafísico.", correct: true },
+      { text: "El principio del ser es el espíritu.", correct: false },
+      { text: "Nada hay en el intelecto que no haya estado antes en los sentidos.", correct: true },
+      { text: "La nada es más originaria que la negación.", correct: false },
+      { text: "La filosofía no es teoría, es análisis lógico del lenguaje.", correct: true },
+      { text: "El universo siente su propio ser a través del alma inmaterial.", correct: false },
+      { text: "Solo las ciencias pueden hablar de la realidad.", correct: true },
+      { text: "El ser está más allá del ser y por debajo de la nada.", correct: false },
+      { text: "La metafísica es una necesidad inevitable en el ser humano.", correct: true },
+      { text: "La negación es más verdadera que el número.", correct: false }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let waiting = false;
+
+    const phraseEl = document.getElementById("phrase");
+    const scoreEl = document.getElementById("score");
+    const feedbackEl = document.getElementById("feedback");
+    const buttonsEl = document.getElementById("buttons");
+    const restartBtn = document.getElementById("restart");
+    const btnSense = document.getElementById("btn-sense");
+    const btnNonsense = document.getElementById("btn-nonsense");
+
+    function showNextPhrase() {
+      if (current >= phrases.length) {
+        phraseEl.innerText = "🧩 Juego terminado.";
+        feedbackEl.innerText = "Reflexiona sobre lo aprendido.";
+        buttonsEl.style.display = "none";
+        restartBtn.style.display = "inline-block";
+        return;
+      }
+
+      phraseEl.innerText = phrases[current].text;
+      feedbackEl.innerText = "";
+      waiting = false;
+    }
+
+    function evaluate(userChoice) {
+      if (waiting) return; // evitar doble clics
+      waiting = true;
+
+      const correct = phrases[current].correct;
+
+      if (userChoice === correct) {
+        feedbackEl.innerText = "✅ Correcto.";
+        score += 10;
+      } else {
+        feedbackEl.innerText = "❌ Incorrecto.";
+        score -= 5;
+      }
+
+      scoreEl.innerText = `Puntaje: ${score}`;
+      current++;
+
+      setTimeout(showNextPhrase, 1500);
+    }
+
+    function restartGame() {
+      current = 0;
+      score = 0;
+      scoreEl.innerText = "Puntaje: 0";
+      restartBtn.style.display = "none";
+      buttonsEl.style.display = "block";
+      showNextPhrase();
+    }
+
+    // Asignar eventos
+    btnSense.addEventListener("click", () => evaluate(true));
+    btnNonsense.addEventListener("click", () => evaluate(false));
+    restartBtn.addEventListener("click", restartGame);
+
+    // Iniciar juego
+    showNextPhrase();
+  </script>
+</body>
+</html>
